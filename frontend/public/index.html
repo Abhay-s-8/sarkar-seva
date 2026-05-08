@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sarkar Seva · सरकार सेवा — Government Form Translator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <div class="topnav-emblem">🏛</div>
+
+    <div>
+      <div class="topnav-title">
+        Sarkar Seva AI
+      </div>
+
+      <div class="topnav-sub">
+        सरकार सेवा · Form Translator
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Government Form Translator</h1>
+  <div class="hero-marathi">सरकारी अर्ज भाषांतरकार</div>
+  <p>Scan any government form with your camera or upload a photo — get it instantly translated and fillable in your language.</p>
+  <div class="lang-badges">
+    <span class="lang-badge">मराठी</span>
+    <span class="lang-badge">हिंदी</span>
+    <span class="lang-badge">English</span>
+    <span class="lang-badge">ಕನ್ನಡ</span>
+    <span class="lang-badge">தமிழ்</span>
+    <span class="lang-badge">తెలుగు</span>
+    <span class="lang-badge">ગુજરાતી</span>
+    <span class="lang-badge">বাংলা</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+
+
+  <!-- ERROR BOX -->
+  <div class="error-box" id="errorBox"></div>
+
+  <!-- STEP 1: LANGUAGE SELECTION -->
+  <div class="step-card" style="animation-delay:0.05s">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <h2>Select Languages</h2>
+    </div>
+    <div class="step-body">
+      <div class="lang-row">
+        <label>Form language (From)</label>
+        <select class="lang-select" id="srcLang">
+          <option value="Marathi">मराठी — Marathi</option>
+          <option value="Hindi">हिंदी — Hindi</option>
+          <option value="English">English</option>
+          <option value="Kannada">ಕನ್ನಡ — Kannada</option>
+          <option value="Tamil">தமிழ் — Tamil</option>
+          <option value="Telugu">తెలుగు — Telugu</option>
+          <option value="Gujarati">ગુજરાતી — Gujarati</option>
+          <option value="Bengali">বাংলা — Bengali</option>
+          <option value="Punjabi">ਪੰਜਾਬੀ — Punjabi</option>
+          <option value="Odia">ଓଡ଼ିଆ — Odia</option>
+        </select>
+        <button class="swap-btn" onclick="swapLangs()" title="Swap languages">⇄</button>
+        <label>Translate to</label>
+        <select class="lang-select" id="tgtLang">
+          <option value="English" selected>English</option>
+          <option value="Marathi">मराठी — Marathi</option>
+          <option value="Hindi">हिंदी — Hindi</option>
+          <option value="Kannada">ಕನ್ನಡ — Kannada</option>
+          <option value="Tamil">தமிழ் — Tamil</option>
+          <option value="Telugu">తెలుగు — Telugu</option>
+          <option value="Gujarati">ગુજરાતી — Gujarati</option>
+          <option value="Bengali">বাংলা — Bengali</option>
+          <option value="Punjabi">ਪੰਜਾਬੀ — Punjabi</option>
+          <option value="Odia">ଓଡ଼ିଆ — Odia</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: UPLOAD / CAMERA -->
+  <div class="step-card" style="animation-delay:0.1s">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <h2>Scan or Upload Form</h2>
+    </div>
+    <div class="step-body">
+      <div class="upload-zone" id="dropZone"
+           onclick="document.getElementById('fileInput').click()"
+           ondragover="dragOver(event)"
+           ondragleave="dragLeave(event)"
+           ondrop="dropFile(event)">
+        <input type="file" id="fileInput" accept="image/*,application/pdf" onchange="handleFileInput(event)" />
+        <div class="upload-icon-wrap">📄</div>
+        <h3>Drop your form here</h3>
+        <p>Supports JPG, PNG, PDF — up to 10 MB</p>
+        <div class="upload-btns">
+          <button class="btn btn-navy" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">
+            📁 Choose File
+          </button>
+          <button class="btn btn-saffron" onclick="event.stopPropagation(); startCamera()">
+            📷 Use Camera
+          </button>
+        </div>
+      </div>
+
+      <!-- CAMERA -->
+      <div id="cameraSection">
+        <video id="camVideo" autoplay playsinline></video>
+        <div class="cam-controls">
+          <button class="btn btn-saffron" onclick="capturePhoto()">📸 Capture Photo</button>
+          <button class="btn" onclick="stopCamera()">✕ Cancel</button>
+        </div>
+        <canvas id="snapCanvas" style="display:none"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SECTION -->
+  <div id="resultSection">
+
+    <!-- PROGRESS -->
+    <div class="progress-steps">
+      <div class="progress-step" id="ps1">📷 Image captured</div>
+      <div class="progress-step" id="ps2">🔍 Text extracted</div>
+      <div class="progress-step" id="ps3">🌐 Translated</div>
+      <div class="progress-step" id="ps4">Download</div>
+    </div>
+
+    <!-- STATUS -->
+    <div class="status-bar">
+      <div class="status-dot idle" id="statusDot"></div>
+      <span id="statusText">Processing your form…</span>
+    </div>
+
+    <!-- STEP 3: TRANSLATION PREVIEW -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <h2>Translation Preview</h2>
+      </div>
+      <div class="step-body" style="padding:0">
+        <div class="result-grid" style="padding:16px;padding-bottom:0">
+          <!-- Original -->
+          <div class="result-pane">
+            <div class="pane-head">
+              <span>Original Form</span>
+              <span class="pane-badge src" id="srcBadge">Marathi</span>
+            </div>
+            <img id="imgPreview" class="pane-img" style="display:none" />
+            <div class="pane-body" id="extractedPane">
+              <div class="pane-loader">
+                <div class="spinner"></div>
+                <p>Extracting text…</p>
+              </div>
+            </div>
+          </div>
+          <!-- Translated -->
+          <div class="result-pane">
+            <div class="pane-head">
+              <span>Translated Form</span>
+              <span class="pane-badge tgt" id="tgtBadge">English</span>
+            </div>
+            <div class="pane-body" id="translatedPane">
+              <div class="pane-loader">
+                <div class="spinner"></div>
+                <p>Translating…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-row" style="padding:16px;margin-top:0;border-top:1px solid var(--border)">
+          <button class="btn btn-sm" onclick="retranslate()">🔄 Re-translate</button>
+          <button class="btn btn-sm btn-success" onclick="downloadPDF()">⬇ Download txt</button>
+          <button class="btn btn-sm btn-saffron" onclick="speakTranslation()">
+    🔊 Speak Translation
+  </button>
+  <button class="btn btn-sm" onclick="stopSpeaking()">
+  ⏹ Stop
+</button>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+</div>
+
+<script src="read.js"></script>
+</body>
+</html>

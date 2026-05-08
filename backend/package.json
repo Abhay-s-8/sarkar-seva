@@ -1,0 +1,23 @@
+{
+  "name": "sarkar-seva-backend",
+  "version": "1.0.0",
+  "description": "Sarkar Seva - Government Form Translator Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.1",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^6.36.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "sarkar-seva",
+  "version": "1.0.0",
+  "description": "Scan any government form with your camera or upload a photo — translate it between Marathi, Hindi, English, and 7 other Indian languages — fill fields — download as PDF.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "git": "^0.1.5"
+  }
+}
